@@ -138,6 +138,7 @@ private slots:
   void on_m_pActionSettings_triggered();
   void on_m_pActionStartCore_triggered();
   void on_m_pActionStopCore_triggered();
+  void on_m_pButtonReset_clicked();
   void on_m_pActionTestFatalError_triggered() const;
   void on_m_pActionTestCriticalError_triggered() const;
   void on_m_pActionClearSettings_triggered();

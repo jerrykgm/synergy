@@ -420,6 +420,22 @@ void MainWindow::on_m_pActionStopCore_triggered()
   m_CoreProcess.stop();
 }
 
+void MainWindow::on_m_pButtonReset_clicked()
+{
+  qDebug("Resetting Synergy connection and terminating stuck core processes...");
+  m_CoreProcess.stop();
+
+#ifdef _WIN32
+  // Force terminate any orphaned synergy server/client processes holding port 24800
+  system("taskkill /F /IM synergy-server.exe /IM synergy-client.exe 2>nul");
+#else
+  system("killall -9 synergy-server synergy-client 2>/dev/null");
+#endif
+
+  // Restart core process after clearing port
+  on_m_pActionStartCore_triggered();
+}
+
 void MainWindow::on_m_pActionTestFatalError_triggered() const
 {
   qFatal("test fatal error");

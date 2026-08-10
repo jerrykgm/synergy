@@ -714,6 +714,16 @@
        </widget>
       </item>
       <item>
+       <widget class="QPushButton" name="m_pButtonReset">
+        <property name="text">
+         <string>&amp;Reset</string>
+        </property>
+        <property name="toolTip">
+         <string>Force stop and kill stuck core processes to reset connection on port 24800</string>
+        </property>
+       </widget>
+      </item>
+      <item>
        <widget class="QPushButton" name="m_pButtonToggleStart">
         <property name="enabled">
          <bool>false</bool>
