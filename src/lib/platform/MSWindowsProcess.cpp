@@ -134,6 +134,14 @@ void MSWindowsProcess::shutdown(HANDLE handle, DWORD pid, int timeout)
 
   LOG_DEBUG("sending close event to close process gracefully");
   HANDLE hCloseEvent = OpenEvent(EVENT_MODIFY_STATE, FALSE, kCloseEventName);
+  if (hCloseEvent == nullptr) {
+    std::string localName = kCloseEventName;
+    if (localName.rfind("Global\\", 0) == 0) {
+      localName = "Local\\" + localName.substr(7);
+    }
+    hCloseEvent = OpenEvent(EVENT_MODIFY_STATE, FALSE, localName.c_str());
+  }
+
   if (hCloseEvent != nullptr) { // NOSONAR -- Readability
     SetEvent(hCloseEvent);
     CloseHandle(hCloseEvent);

@@ -308,7 +308,21 @@ void AppUtilWindows::eventLoop()
 
   HANDLE hCloseEvent = CreateEventA(&sa, TRUE, FALSE, kCloseEventName);
   if (!hCloseEvent) {
-    LOG_CRIT("failed to create event for windows event loop");
+    // If Global\ namespace event creation fails (e.g. non-elevated user lacks SeCreateGlobalPrivilege),
+    // fall back to Local\ namespace event.
+    std::string localName = kCloseEventName;
+    if (localName.rfind("Global\\", 0) == 0) {
+      localName = "Local\\" + localName.substr(7);
+    }
+    hCloseEvent = CreateEventA(&sa, TRUE, FALSE, localName.c_str());
+    if (!hCloseEvent) {
+      hCloseEvent = CreateEventA(nullptr, TRUE, FALSE, localName.c_str());
+    }
+  }
+
+  if (!hCloseEvent) {
+    DWORD err = GetLastError();
+    LOG_CRIT("failed to create event for windows event loop, error: %lu", err);
     throw XArch(new XArchEvalWindows());
   }
 
