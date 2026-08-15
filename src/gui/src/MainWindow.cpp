@@ -180,7 +180,8 @@ void MainWindow::setupControls()
   m_pLabelNotice->setStyleSheet(kStyleNoticeLabel);
   m_pLabelNotice->hide();
 
-  m_pLabelIpAddresses->setText(QString("This computer's IP addresses: %1").arg(getIPAddresses()));
+  QString modeText = m_AppConfig.p2pMode() ? "<span style='color:#2ecc71;font-weight:bold;'>[P2P Mode: Lan Mouse Engine]</span>" : "<span style='color:#3498db;font-weight:bold;'>[Native TCP Mode]</span>";
+  m_pLabelIpAddresses->setText(QString("This computer's IP addresses: %1 &nbsp;&bull;&nbsp; %2").arg(getIPAddresses(), modeText));
 
   if (m_AppConfig.lastVersion() != kVersion) {
     m_AppConfig.setLastVersion(kVersion);
@@ -785,6 +786,9 @@ void MainWindow::applyConfig()
 
   m_pLineEditHostname->setText(m_AppConfig.serverHostname());
   m_pLineEditClientIp->setText(m_ServerConfig.getClientAddress());
+
+  QString modeText = m_AppConfig.p2pMode() ? "<span style='color:#2ecc71;font-weight:bold;'>[P2P Mode: Lan Mouse Engine]</span>" : "<span style='color:#3498db;font-weight:bold;'>[Native TCP Mode]</span>";
+  m_pLabelIpAddresses->setText(QString("This computer's IP addresses: %1 &nbsp;&bull;&nbsp; %2").arg(getIPAddresses(), modeText));
 
   const auto writable = m_AppConfig.isWritable();
   m_pButtonConfigureServer->setEnabled(writable);
