@@ -77,6 +77,7 @@ public:
   virtual QString updateTrack() const = 0;
   virtual bool macServerMode() const = 0;
   virtual bool performanceMode() const = 0;
+  virtual bool p2pMode() const = 0;
 
   //
   // Setters
@@ -98,6 +99,7 @@ public:
   virtual void setLanguageSync(bool languageSync) = 0;
   virtual void setInvertScrollDirection(bool invertScrollDirection) = 0;
   virtual void setEnableService(bool enableService) = 0;
+  virtual void setP2PMode(bool p2pMode) = 0;
   virtual void setCloseToTray(bool closeToTray) = 0;
   virtual void setInvertConnection(bool invertConnection) = 0;
   virtual void setEnableDragAndDrop(bool enableDragAndDrop) = 0;

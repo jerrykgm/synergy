@@ -32,6 +32,7 @@
 #include "net/InverseSockets/InverseSocketFactory.h"
 #include "net/SocketMultiplexer.h"
 #include "net/TCPSocketFactory.h"
+#include "net/P2PSocketFactory.h"
 #include "net/XSocket.h"
 #include "server/ClientListener.h"
 #include "server/ClientProxy.h"

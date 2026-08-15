@@ -35,6 +35,7 @@
 #include "net/NetworkAddress.h"
 #include "net/SocketMultiplexer.h"
 #include "net/TCPSocketFactory.h"
+#include "net/P2PSocketFactory.h"
 #include "net/XSocket.h"
 #include "platform/wayland.h"
 
