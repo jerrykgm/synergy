@@ -31,6 +31,7 @@
 #include "gui/core/CoreProcess.h"
 #include "gui/diagnostic.h"
 #include "gui/dialogs/SettingsDialog.h"
+#include "net/LanMouseFFI.h"
 #include "gui/messages.h"
 #include "gui/string_utils.h"
 #include "gui/styles.h"
@@ -721,6 +722,13 @@ void MainWindow::onCoreProcessStarting()
 #endif
 
   saveSettings();
+
+  if (m_AppConfig.p2pMode()) {
+    LanMouseConfigFFI cfg;
+    cfg.port = 4242;
+    cfg.bidirectional = true;
+    lanmouse_ffi_init(&cfg);
+  }
 }
 
 void MainWindow::onCoreProcessStarted()
@@ -1063,6 +1071,9 @@ void MainWindow::onCoreProcessStateChanged(CoreProcessState state)
     m_pActionStopCore->setEnabled(true);
 
   } else {
+    if (m_AppConfig.p2pMode()) {
+      lanmouse_ffi_stop();
+    }
     disconnect(m_pButtonToggleStart, &QPushButton::clicked, m_pActionStopCore, &QAction::trigger);
     connect(m_pButtonToggleStart, &QPushButton::clicked, m_pActionStartCore, &QAction::trigger);
 
