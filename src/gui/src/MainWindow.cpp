@@ -724,6 +724,39 @@ void MainWindow::onCoreProcessStarting()
   saveSettings();
 
   if (m_AppConfig.p2pMode()) {
+    QString configDir = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+    QDir().mkpath(configDir);
+    QString configPath = configDir + "/lan-mouse/config.toml";
+    QFileInfo(configPath).dir().mkpath(".");
+    
+    QFile cfgFile(configPath);
+    if (cfgFile.open(QIODevice::WriteOnly | QIODevice::Text)) {
+      QTextStream out(&cfgFile);
+      out << "port = 4242\n";
+      out << "release_bind = [ \"KeyLeftCtrl\", \"KeyLeftShift\", \"KeyLeftAlt\" ]\n\n";
+
+      if (m_CoreProcess.mode() == CoreMode::Client) {
+        QString host = m_pLineEditHostname->text().trimmed();
+        if (!host.isEmpty()) {
+          out << "[[clients]]\n";
+          out << "position = \"left\"\n";
+          out << "hostname = \"" << host << "\"\n";
+          out << "activate_on_startup = true\n";
+          out << "ips = [\"" << host << "\"]\n";
+        }
+      } else {
+        QString clientIp = m_pLineEditClientIp->text().trimmed();
+        if (!clientIp.isEmpty()) {
+          out << "[[clients]]\n";
+          out << "position = \"right\"\n";
+          out << "hostname = \"" << clientIp << "\"\n";
+          out << "activate_on_startup = true\n";
+          out << "ips = [\"" << clientIp << "\"]\n";
+        }
+      }
+      cfgFile.close();
+    }
+
     LanMouseConfigFFI cfg;
     cfg.port = 4242;
     cfg.bidirectional = true;
