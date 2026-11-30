@@ -31,7 +31,6 @@
 #include "gui/core/CoreProcess.h"
 #include "gui/diagnostic.h"
 #include "gui/dialogs/SettingsDialog.h"
-#include "net/LanMouseFFI.h"
 #include "gui/messages.h"
 #include "gui/string_utils.h"
 #include "gui/styles.h"
@@ -181,8 +180,7 @@ void MainWindow::setupControls()
   m_pLabelNotice->setStyleSheet(kStyleNoticeLabel);
   m_pLabelNotice->hide();
 
-  QString modeText = m_AppConfig.p2pMode() ? "<span style='color:#2ecc71;font-weight:bold;'>[P2P Mode: Lan Mouse Engine]</span>" : "<span style='color:#3498db;font-weight:bold;'>[Native TCP Mode]</span>";
-  m_pLabelIpAddresses->setText(QString("This computer's IP addresses: %1 &nbsp;&bull;&nbsp; %2").arg(getIPAddresses(), modeText));
+  m_pLabelIpAddresses->setText(QString("This computer's IP addresses: %1").arg(getIPAddresses()));
 
   if (m_AppConfig.lastVersion() != kVersion) {
     m_AppConfig.setLastVersion(kVersion);
@@ -722,46 +720,6 @@ void MainWindow::onCoreProcessStarting()
 #endif
 
   saveSettings();
-
-  if (m_AppConfig.p2pMode()) {
-    QString configDir = QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
-    QDir().mkpath(configDir);
-    QString configPath = configDir + "/lan-mouse/config.toml";
-    QFileInfo(configPath).dir().mkpath(".");
-    
-    QFile cfgFile(configPath);
-    if (cfgFile.open(QIODevice::WriteOnly | QIODevice::Text)) {
-      QTextStream out(&cfgFile);
-      out << "port = 4242\n";
-      out << "release_bind = [ \"KeyLeftCtrl\", \"KeyLeftShift\", \"KeyLeftAlt\" ]\n\n";
-
-      if (m_CoreProcess.mode() == CoreMode::Client) {
-        QString host = m_pLineEditHostname->text().trimmed();
-        if (!host.isEmpty()) {
-          out << "[[clients]]\n";
-          out << "position = \"left\"\n";
-          out << "hostname = \"" << host << "\"\n";
-          out << "activate_on_startup = true\n";
-          out << "ips = [\"" << host << "\"]\n";
-        }
-      } else {
-        QString clientIp = m_pLineEditClientIp->text().trimmed();
-        if (!clientIp.isEmpty()) {
-          out << "[[clients]]\n";
-          out << "position = \"right\"\n";
-          out << "hostname = \"" << clientIp << "\"\n";
-          out << "activate_on_startup = true\n";
-          out << "ips = [\"" << clientIp << "\"]\n";
-        }
-      }
-      cfgFile.close();
-    }
-
-    LanMouseConfigFFI cfg;
-    cfg.port = 4242;
-    cfg.bidirectional = true;
-    lanmouse_ffi_init(&cfg);
-  }
 }
 
 void MainWindow::onCoreProcessStarted()
@@ -827,9 +785,6 @@ void MainWindow::applyConfig()
 
   m_pLineEditHostname->setText(m_AppConfig.serverHostname());
   m_pLineEditClientIp->setText(m_ServerConfig.getClientAddress());
-
-  QString modeText = m_AppConfig.p2pMode() ? "<span style='color:#2ecc71;font-weight:bold;'>[P2P Mode: Lan Mouse Engine]</span>" : "<span style='color:#3498db;font-weight:bold;'>[Native TCP Mode]</span>";
-  m_pLabelIpAddresses->setText(QString("This computer's IP addresses: %1 &nbsp;&bull;&nbsp; %2").arg(getIPAddresses(), modeText));
 
   const auto writable = m_AppConfig.isWritable();
   m_pButtonConfigureServer->setEnabled(writable);
@@ -1104,9 +1059,6 @@ void MainWindow::onCoreProcessStateChanged(CoreProcessState state)
     m_pActionStopCore->setEnabled(true);
 
   } else {
-    if (m_AppConfig.p2pMode()) {
-      lanmouse_ffi_stop();
-    }
     disconnect(m_pButtonToggleStart, &QPushButton::clicked, m_pActionStopCore, &QAction::trigger);
     connect(m_pButtonToggleStart, &QPushButton::clicked, m_pActionStartCore, &QAction::trigger);
 

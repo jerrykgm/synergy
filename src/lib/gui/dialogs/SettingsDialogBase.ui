@@ -167,16 +167,6 @@
             </property>
            </widget>
           </item>
-          <item>
-           <widget class="QCheckBox" name="m_pCheckBoxP2PMode">
-            <property name="text">
-             <string>Enable Peer-to-Peer Mode (Lan Mouse engine with bidirectional mouse/keyboard sharing)</string>
-            </property>
-            <property name="toolTip">
-             <string>When enabled, switches transport to low-latency peer-to-peer UDP/DTLS, allowing any connected computer's physical mouse and keyboard to control all screens.</string>
-            </property>
-           </widget>
-          </item>
          </layout>
         </widget>
        </item>

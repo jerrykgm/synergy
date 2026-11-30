@@ -98,7 +98,6 @@ const char *const AppConfig::m_SettingsName[] = {
     "updateTrack",
     "macServerMode",
     "performanceMode",
-    "p2pMode",
 };
 
 AppConfig::AppConfig(deskflow::gui::ISettings &settings, std::shared_ptr<Deps> deps)
@@ -153,7 +152,6 @@ void AppConfig::recall()
   m_EnableLibei = get(kEnableLibei, m_EnableLibei).toBool();
   m_MacServerMode = get(kMacServerMode, m_MacServerMode).toBool();
   m_PerformanceMode = get(kPerformanceMode, m_PerformanceMode).toBool();
-  m_P2PMode = get(kP2PMode, m_P2PMode).toBool();
 
   auto &locked = m_Settings.getLockedSettings();
   if (locked.contains(settingName(kTlsEnabled))) {
@@ -228,7 +226,6 @@ void AppConfig::commit()
     set(kUpdateTrack, m_UpdateTrack);
     set(kMacServerMode, m_MacServerMode);
     set(kPerformanceMode, m_PerformanceMode);
-    set(kP2PMode, m_P2PMode);
   }
 
   if (m_TlsChanged) {
@@ -415,16 +412,6 @@ bool AppConfig::macServerMode() const
 bool AppConfig::performanceMode() const
 {
   return m_PerformanceMode;
-}
-
-bool AppConfig::p2pMode() const
-{
-  return m_P2PMode;
-}
-
-void AppConfig::setP2PMode(bool value)
-{
-  m_P2PMode = value;
 }
 
 bool AppConfig::preventSleep() const

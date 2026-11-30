@@ -125,7 +125,6 @@ private:
     kUpdateTrack = 46,
     kMacServerMode = 47,
     kPerformanceMode = 48,
-    kP2PMode = 49,
   };
 
 public:
@@ -184,7 +183,6 @@ public:
   QString updateTrack() const override;
   bool macServerMode() const override;
   bool performanceMode() const override;
-  bool p2pMode() const override;
 
   //
   // Getters (new methods)
@@ -227,7 +225,6 @@ public:
   void setEnableLibei(bool value) override;
   void setMacServerMode(bool value) override;
   void setPerformanceMode(bool value) override;
-  void setP2PMode(bool value) override;
 
   //
   // Setters (new methods)
@@ -328,7 +325,6 @@ private:
   bool m_EnableLibei = deskflow::gui::kDefaultEnableLibei;
   bool m_MacServerMode = false;
   bool m_PerformanceMode = true;
-  bool m_P2PMode = false;
 
   /**
    * @brief Flag is set when any TLS is setting is changed, and is reset
